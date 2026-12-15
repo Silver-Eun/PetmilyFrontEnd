@@ -23,7 +23,7 @@ const categoryTitles = {
   clothesAccessorie: "의류/악세사리"
 };
 
-function AllProducts({ calcProductPrice, sortProducts, addCart, setCartItems }) {
+function AllProducts({ calcProductPrice, sortProducts, addCart }) {
   const { kind, category } = useParams();
   const [productData, setProductData] = useState([]);
 
@@ -98,7 +98,7 @@ function AllProducts({ calcProductPrice, sortProducts, addCart, setCartItems }) 
 
             <div className={styles["productList"]}>
                 {currentItems.map((item) =>
-        <ProductItem key={item.product_id} it={item} calcProductPrice={calcProductPrice} addCart={addCart} setCartItems={setCartItems} />
+        <ProductItem key={item.product_id} it={item} calcProductPrice={calcProductPrice} addCart={addCart} />
         )}
             </div>
 

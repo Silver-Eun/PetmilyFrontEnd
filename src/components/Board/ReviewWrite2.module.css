@@ -101,3 +101,41 @@
     width: 100%;
   }
 }
+
+.reviewActions {
+  width: 80%;
+  margin: 24px auto 40px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.submitButton,
+.listButton {
+  min-width: 104px;
+  height: 44px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid rgb(25, 50, 100);
+  border-radius: 4px;
+  background: rgb(25, 50, 100);
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.listButton {
+  background: white;
+  color: rgb(25, 50, 100);
+}
+
+@media (max-width: 768px) {
+  .reviewActions {
+    width: 100%;
+  }
+}

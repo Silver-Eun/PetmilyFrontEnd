@@ -1,6 +1,7 @@
 import styles from "./Header.module.css";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 import PetmilyLogo from '../assets/Images/Petmily_logo.png';
 import glassLogo from '../assets/Images/magnifying-glass-30.png';
@@ -19,8 +20,19 @@ function Header() {
 
   const isAdmin = user && user.user_id === 'admin'; // 'admin'인지 확인
 
-  const handleLogout = () => {
-    sessionStorage.removeItem("loggedInUser");
+  const handleLogout = async (event) => {
+    event.preventDefault();
+    try {
+      await axios.post(
+        "https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/rsuser/logout",
+        {},
+        { withCredentials: true }
+      );
+      sessionStorage.removeItem("loggedInUser");
+      navigate("/");
+    } catch (error) {
+      alert("로그아웃에 실패했습니다. 다시 시도해 주세요.");
+    }
   };
 
   const navigate = useNavigate();

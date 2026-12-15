@@ -30,7 +30,7 @@ function Products({ calcProductPrice, addCart, increQuantity, decreQuantity, add
 
   return (
     <Routes>
-            <Route path="/:kind/:category" element={<AllProducts calcProductPrice={calcProductPrice} sortProducts={sortProducts} addCart={addCart} setCartItems={setCartItems} />} />
+            <Route path="/:kind/:category" element={<AllProducts calcProductPrice={calcProductPrice} sortProducts={sortProducts} addCart={addCart} />} />
             <Route path="/promotionproducts/:id" element={<PromotionProducts calcProductPrice={calcProductPrice} sortProducts={sortProducts} addCart={addCart} />} />
             <Route path="/searchedproducts" element={<SearchedProducts calcProductPrice={calcProductPrice} sortProducts={sortProducts} addCart={addCart} />} />
             <Route path="/newproducts" element={<NewProducts calcProductPrice={calcProductPrice} sortProducts={sortProducts} addCart={addCart} />} />

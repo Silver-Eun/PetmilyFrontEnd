@@ -242,7 +242,7 @@ function Signup() {
 
       };
 
-      axios.post('/rsuser/Signup', userDTO).
+      axios.post('https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/rsuser/Signup', userDTO).
       then((response) => {
         alert(response.data);
       }).

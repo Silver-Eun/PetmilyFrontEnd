@@ -129,10 +129,6 @@ export default function ReviewWrite() {
                     <div className={styles["productRating"]}>
                         <Star onChangeScore={onChangeScore} />
                     </div>
-
-                    <div id="registButton">
-                        <input onClick={reviewSubmit} value="등록" />
-                    </div>
                 </div>
 
                 <div>
@@ -156,9 +152,9 @@ export default function ReviewWrite() {
                     </form>
                 </div>
             </div>
-
-            <div id="bottomBoard">
-                <Link to="/community/review"><input type="button" value="목록" /></Link>
+            <div className={styles["reviewActions"]}>
+                <button type="button" className={styles["submitButton"]} onClick={reviewSubmit}>등록</button>
+                <Link to="/community/review" className={styles["listButton"]}>목록</Link>
             </div>
         </div>);
 

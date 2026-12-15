@@ -83,13 +83,17 @@ function OrderList() {
   }
 
   function reviewDetail(order_key, product_id) {
-    let url = `https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/review/detail/${order_key}/${product_id}`;
+    let url = `https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/review/detail/${product_id}/${order_key}`;
 
     axios.
     get(url).
     then((response) => {
-      alert(response.data);
-      navigate("/community/review/" + response.data);
+      const reviewId = response.data?.review_id;
+      if (!reviewId) {
+        alert("작성한 리뷰를 찾지 못했습니다.");
+        return;
+      }
+      navigate("/community/review/" + reviewId);
     }).
     catch(() => {
       alert("리뷰 불러오기에 실패했습니다.");

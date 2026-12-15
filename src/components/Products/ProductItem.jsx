@@ -2,7 +2,7 @@ import styles from "./ProductItem.module.css";
 import { Link } from 'react-router-dom';
 import axios from "axios";
 
-const ProductItem = ({ it, calcProductPrice, setCartItems }) => {
+const ProductItem = ({ it, calcProductPrice }) => {
 
   // 장바구니 추가
   function cartInsertP(a) {
@@ -18,11 +18,6 @@ const ProductItem = ({ it, calcProductPrice, setCartItems }) => {
     axios.post(url).
     then(() => {
       alert("상품이 장바구니에 추가되었습니다.");
-      axios.
-      get("/rscart/cartList").
-      then((response) => {
-        setCartItems(response.data);
-      });
     }).
     catch(() => {
       alert("장바구니 추가에 실패했습니다.");
