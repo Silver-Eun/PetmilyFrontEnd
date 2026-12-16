@@ -16,9 +16,9 @@ function Header() {
   const isLoggedIn =
   sessionStorage.getItem("loggedInUser");
   const user = isLoggedIn ? JSON.parse(isLoggedIn) : null;
-  const userName = user ? user.user_name : ''; // 유저 이름 변수
+  const userName = user ? user.user_name : '';
 
-  const isAdmin = user && user.user_id === 'admin'; // 'admin'인지 확인
+  const isAdmin = user?.is_admin === true;
 
   const handleLogout = async (event) => {
     event.preventDefault();
