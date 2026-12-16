@@ -25,7 +25,7 @@ export default function InquiryUpdate() {
       return;
     }
     try {
-      await axios.post(`https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/inquiry/updateBoard/`, {
+      await axios.post(`https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/inquiry/updateBoard`, {
         inquiry_id: id,
         inquiry_title: inquiry.inquiry_title,
         product_id: selectedValue || inquiry.product_id, // 만약 selectedValue가 존재하면 그 값을 사용하고, 그렇지 않으면 inquiry.product_id 사용
@@ -48,7 +48,7 @@ export default function InquiryUpdate() {
       }
     };
     fetchData(); // 컴포넌트가 마운트되거나 id 값이 변경될 때마다 호출
-  }, [selectedValue]);
+  }, [id]);
 
 
   const fetchData = async () => {

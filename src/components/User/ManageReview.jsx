@@ -63,7 +63,7 @@ const ManageReview = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get("https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/review/list", {
+        const response = await axios.get("https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/review/my-list", {
           params: {
             searchPeriod,
             searchCriteria,

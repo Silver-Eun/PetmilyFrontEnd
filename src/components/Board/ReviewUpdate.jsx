@@ -67,7 +67,7 @@ export default function ReviewUpdate() {
     formData.append('review_point', pointToAdd);
 
     await axios.post(
-      `https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/review/updateBoard/`,
+      `https://port-0-petmilyreal-1272llwrbm1kq.sel5.cloudtype.app/api/review/updateBoard`,
       formData,
       {
         headers: {
