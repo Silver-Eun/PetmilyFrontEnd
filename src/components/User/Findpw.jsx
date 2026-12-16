@@ -19,14 +19,10 @@ function Findpw() {
 
     axios.post(url, data).
     then((response) => {
-      if (response.data === '임시 비밀번호가 이메일로 전송되었습니다.') {
-        alert("임시 비밀번호가 이메일로 전송되었습니다.");
-      } else {
-        alert("해당 정보로 비밀번호를 찾을 수 없습니다.");
-      }
+      alert(response.data);
     }).
-    catch(() => {
-      alert("비밀번호를 찾을 수 없습니다.");
+    catch((error) => {
+      alert(error.response?.data || "비밀번호 전송에 실패했습니다. 입력 정보를 확인하고 다시 시도해 주세요.");
     });
   };
 
